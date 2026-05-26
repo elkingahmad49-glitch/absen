@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbsensiKu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0f1117;--bg2:#181b25;--bg3:#1e2235;--card:#232840;
+--border:#2e3450;--accent:#6c63ff;--accent2:#ff6584;--accent3:#43e97b;
+--text:#e8eaf6;--muted:#7b82a8;--font:'Plus Jakarta Sans',sans-serif;--mono:'Space Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;display:flex}
+.sidebar{width:220px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:0;flex-shrink:0}
+.logo{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+.logo-title{font-size:18px;font-weight:700;letter-spacing:-0.3px}
+.logo-title span{color:var(--accent)}
+.logo-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.nav{padding:16px 12px;flex:1}
+.nav-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:12px 8px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--muted);margin-bottom:2px;transition:all .15s}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(108,99,255,.15);color:var(--accent)}
+.nav-icon{width:18px;text-align:center;font-size:15px}
+.main{flex:1;overflow:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.topbar-left h1{font-size:17px;font-weight:700}
+.topbar-left p{font-size:12px;color:var(--muted);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:var(--font);font-size:13px;font-weight:600;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer}
+.content{padding:24px 28px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;border-radius:0 12px 0 60px;opacity:.15}
+.stat-card:nth-child(1)::before{background:var(--accent3)}
+.stat-card:nth-child(2)::before{background:var(--accent2)}
+.stat-card:nth-child(3)::before{background:var(--accent)}
+.stat-card:nth-child(4)::before{background:#f59e0b}
+.stat-label{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.stat-val{font-size:28px;font-weight:700;font-family:var(--mono);letter-spacing:-1px}
+.stat-badge{display:inline-block;margin-top:6px;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.up{background:rgba(67,233,123,.12);color:var(--accent3)}
+.down{background:rgba(255,101,132,.12);color:var(--accent2)}
+.mid-grid{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-title{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.card-title span{font-size:11px;color:var(--accent);cursor:pointer;font-weight:500}
+.chart-area{height:160px;display:flex;align-items:flex-end;gap:6px;padding-bottom:4px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:4px 4px 0 0;min-height:4px;transition:opacity .2s;cursor:pointer}
+.bar:hover{opacity:.75}
+.bar-label{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.bar-num{font-size:9.5px;color:var(--muted);margin-bottom:2px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 12px;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid rgba(46,52,80,.4)}
+tr:last-child td{border:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.hadir{background:rgba(67,233,123,.12);color:#43e97b}
+.izin{background:rgba(251,191,36,.12);color:#fbbf24}
+.absen{background:rgba(255,101,132,.12);color:#ff6584}
+.terlambat{background:rgba(108,99,255,.12);color:#a78bfa}
+.user-info{display:flex;align-items:center;gap:10px}
+.u-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.u-name{font-size:13px;font-weight:500}
+.u-role{font-size:11px;color:var(--muted)}
+.absen-form{display:flex;flex-direction:column;gap:12px}
+.time-display{font-size:36px;font-family:var(--mono);font-weight:700;letter-spacing:-1px;color:var(--accent);text-align:center;margin:8px 0 4px}
+.date-display{font-size:12px;color:var(--muted);text-align:center;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11.5px;color:var(--muted);font-weight:600}
+.form-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border .15s}
+.form-input:focus{border-color:var(--accent)}
+select.form-input{cursor:pointer}
+.btn-absen{width:100%;padding:12px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;transition:all .15s;letter-spacing:.3px}
+.btn-absen:hover{opacity:.88;transform:translateY(-1px)}
+.btn-absen:active{transform:translateY(0)}
+.recent-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(46,52,80,.35)}
+.recent-row:last-child{border:none}
+.r-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.r-text{flex:1;font-size:12.5px}
+.r-name{font-weight:500}
+.r-action{font-size:11.5px;color:var(--muted)}
+.r-time{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;transform:translateY(12px);transition:all .3s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateY(0)}
+.search-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;width:180px}
+.search-input:focus{border-color:var(--accent)}
+.heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:4px}
+.hm-cell{height:22px;border-radius:3px;cursor:pointer;transition:opacity .15s}
+.hm-cell:hover{opacity:.75}
+.hm-0{background:var(--bg3)}
+.hm-1{background:rgba(108,99,255,.25)}
+.hm-2{background:rgba(108,99,255,.5)}
+.hm-3{background:rgba(108,99,255,.75)}
+.hm-4{background:var(--accent)}
+.hm-day{font-size:9px;color:var(--muted);text-align:center;margin-bottom:4px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">Absensi<span>Ku</span></div>
+    <div class="logo-sub">v2.4.1 • enterprise</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-label">Menu</div>
+    <div class="nav-item active" onclick="setActive(this,'dashboard')">
+      <span class="nav-icon">◈</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="setActive(this,'absensi')">
+      <span class="nav-icon">✦</span> Absensi
+    </div>
+    <div class="nav-item" onclick="setActive(this,'pegawai')">
+      <span class="nav-icon">◎</span> Pegawai
+    </div>
+    <div class="nav-item" onclick="setActive(this,'laporan')">
+      <span class="nav-icon">◫</span> Laporan
+    </div>
+    <div class="nav-label">Admin</div>
+    <div class="nav-item" onclick="setActive(this,'izin')">
+      <span class="nav-icon">◷</span> Izin & Cuti
+    </div>
+    <div class="nav-item" onclick="setActive(this,'jadwal')">
+      <span class="nav-icon">◰</span> Jadwal Shift
+    </div>
+    <div class="nav-item" onclick="setActive(this,'pengaturan')">
+      <span class="nav-icon">◉</span> Pengaturan
+    </div>
+  </nav>
+  <div style="padding:16px 20px;border-top:1px solid var(--border)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="avatar" style="width:30px;height:30px;font-size:11px">AD</div>
+      <div>
+        <div style="font-size:12.5px;font-weight:600">Admin</div>
+        <div style="font-size:11px;color:var(--muted)">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="main-content">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1 id="page-title">Dashboard</h1>
+      <p id="page-sub">Selamat pagi — <span id="tanggal-hari"></span></p>
+    </div>
+    <div class="topbar-right">
+      <input class="search-input" placeholder="🔍  Cari pegawai..." oninput="filterTable(this.value)">
+      <button class="btn btn-ghost" onclick="exportCSV()">↓ Export</button>
+      <button class="btn btn-primary" onclick="showToast('✅ Data berhasil disinkronkan!')">↻ Sync</button>
+      <div class="avatar" title="Profil Admin">AD</div>
+    </div>
+  </div>
+
+  <div class="content" id="content-area">
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const now = new Date();
+const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+document.getElementById('tanggal-hari').textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+function setActive(el,page){
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('page-title').textContent = el.textContent.trim();
+  renderPage(page);
+}
+
+const absenData = [
+  {nama:'Budi Santoso',divisi:'Engineering',jam:'07:52',status:'hadir',warna:'#43e97b'},
+  {nama:'Siti Rahayu',divisi:'Marketing',jam:'08:10',status:'hadir',warna:'#43e97b'},
+  {nama:'Ahmad Fauzi',divisi:'Finance',jam:'09:20',status:'terlambat',warna:'#a78bfa'},
+  {nama:'Dewi Lestari',divisi:'HR',jam:'—',status:'izin',warna:'#fbbf24'},
+  {nama:'Reza Pratama',divisi:'Engineering',jam:'07:45',status:'hadir',warna:'#43e97b'},
+  {nama:'Nurul Hidayah',divisi:'Design',jam:'08:01',status:'hadir',warna:'#43e97b'},
+  {nama:'Yusuf Hakim',divisi:'Sales',jam:'—',status:'absen',warna:'#ff6584'},
+  {nama:'Lina Wati',divisi:'Engineering',jam:'08:30',status:'terlambat',warna:'#a78bfa'},
+];
+
+let filteredData = [...absenData];
+
+const barData = [
+  {day:'Sen',hadir:42,total:48},
+  {day:'Sel',hadir:45,total:48},
+  {day:'Rab',hadir:40,total:48},
+  {day:'Kam',hadir:47,total:48},
+  {day:'Jum',hadir:43,total:48},
+  {day:'Sab',hadir:20,total:48},
+  {day:'Min',hadir:5,total:48},
+];
+
+const hmData = Array.from({length:35},()=>Math.floor(Math.random()*5));
+
+function renderDashboard(){
+  return `
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Hadir Hari Ini</div>
+      <div class="stat-val" style="color:#43e97b">43</div>
+      <div class="stat-badge up">↑ 95% kehadiran</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Terlambat</div>
+      <div class="stat-val" style="color:#a78bfa">3</div>
+      <div class="stat-badge down">↑ +1 dari kemarin</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Izin / Sakit</div>
+      <div class="stat-val" style="color:#fbbf24">2</div>
+      <div class="stat-badge up">↓ normal</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Alpha</div>
+      <div class="stat-val" style="color:#ff6584">1</div>
+      <div class="stat-badge down">⚠ perlu tindak lanjut</div>
+    </div>
+  </div>
+
+  <div class="mid-grid">
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">Grafik Kehadiran Minggu Ini <span>Detail →</span></div>
+        <div class="chart-area">
+          ${barData.map(b=>`
+          <div class="bar-wrap">
+            <div class="bar-num">${b.hadir}</div>
+            <div class="bar" style="background:var(--accent);height:${Math.round(b.hadir/b.total*140)}px;opacity:${b.day==='Sen'?.5:1}" title="${b.day}: ${b.hadir}/${b.total} hadir"></div>
+            <div class="bar-label">${b.day}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Data Absensi Hari Ini <span onclick="renderPage('absensi')">Lihat Semua →</span></div>
+        <div class="table-wrap">
+          <table id="absen-table">
+            <thead><tr>
+              <th>Pegawai</th><th>Divisi</th><th>Jam Masuk</th><th>Status</th>
+            </tr></thead>
+            <tbody id="tbody-main">
+              ${renderTableRows(absenData)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-title">Absen Sekarang</div>
+        <div class="absen-form">
+          <div class="time-display" id="jam-live">--:--:--</div>
+          <div class="date-display" id="tanggal-live"></div>
+          <div class="form-group">
+            <label class="form-label">NAMA PEGAWAI</label>
+            <input class="form-input" id="inp-nama" placeholder="Cari nama...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">TIPE ABSENSI</label>
+            <select class="form-input" id="inp-tipe">
+              <option>Check In</option>
+              <option>Check Out</option>
+              <option>Izin</option>
+              <option>Sakit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">LOKASI</label>
+            <input class="form-input" id="inp-lokasi" placeholder="Kantor Pusat" value="Kantor Pusat">
+          </div>
+          <button class="btn-absen" onclick="submitAbsen()">⚡ Tandai Absen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Aktivitas Terbaru</div>
+        <div id="recent-list">
+          ${renderRecent()}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Heatmap Kehadiran — Bulan Ini <span>Mei 2026</span></div>
+    <div class="hm-day"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+    <div class="heatmap">
+      ${hmData.map(v=>`<div class="hm-cell hm-${v}" title="Kehadiran: ${[0,72,85,93,100][v]}%"></div>`).join('')}
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--muted)">
+      <span>Rendah</span>
+      ${[0,1,2,3,4].map(v=>`<div class="hm-cell hm-${v}" style="width:18px;height:14px;flex-shrink:0"></div>`).join('')}
+      <span>Tinggi</span>
+    </div>
+  </div>`;
+}
+
+function renderTableRows(data){
+  return data.map(r=>`
+  <tr>
+    <td><div class="user-info">
+      <div class="u-avatar" style="background:${r.warna}22;color:${r.warna}">${r.nama.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+      <div><div class="u-name">${r.nama}</div></div>
+    </div></td>
+    <td style="color:var(--muted);font-size:12px">${r.divisi}</td>
+    <td style="font-family:var(--mono);font-size:12px">${r.jam}</td>
+    <td><span class="badge ${r.status}">${r.status.charAt(0).toUpperCase()+r.status.slice(1)}</span></td>
+  </tr>`).join('');
+}
+
+const recentLog = [
+  {nama:'Budi Santoso',aksi:'Check In',waktu:'07:52',warna:'#43e97b'},
+  {nama:'Nurul Hidayah',aksi:'Check In',waktu:'08:01',warna:'#43e97b'},
+  {nama:'Siti Rahayu',aksi:'Check In',waktu:'08:10',warna:'#43e97b'},
+  {nama:'Ahmad Fauzi',aksi:'Terlambat',waktu:'09:20',warna:'#a78bfa'},
+];
+
+function renderRecent(){
+  return recentLog.map(r=>`
+  <div class="recent-row">
+    <div class="r-dot" style="background:${r.warna}"></div>
+    <div class="r-text">
+      <div class="r-name">${r.nama}</div>
+      <div class="r-action">${r.aksi}</div>
+    </div>
+    <div class="r-time">${r.waktu}</div>
+  </div>`).join('');
+}
+
+function renderLaporan(){
+  return `
+  <div class="card">
+    <div class="card-title">Laporan Bulanan — Mei 2026</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pegawai</th><th>Divisi</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Alpha</th><th>%</th></tr></thead>
+        <tbody>
+          ${absenData.map(r=>{
+            const h=Math.floor(Math.random()*5+17),t=Math.floor(Math.random()*3),i=Math.floor(Math.random()*2),a=Math.floor(Math.random()*1);
+            const pct=Math.round(h/22*100);
+            return `<tr>
+              <td><div class="user-info">
+                <div class="u-avatar" style="background:${r.warna}22;color:${r.warna}">${r.nama.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+                <div><div class="u-name">${r.nama}</div><div class="u-role">${r.divisi}</div></div>
+              </div></td>
+              <td style="color:var(--muted);font-size:12px">${r.divisi}</td>
+              <td style="font-family:var(--mono)">${h}</td>
+              <td style="font-family:var(--mono);color:#a78bfa">${t}</td>
+              <td style="font-family:var(--mono);color:#fbbf24">${i}</td>
+              <td style="font-family:var(--mono);color:#ff6584">${a}</td>
+              <td><span class="badge" style="background:${pct>=90?'rgba(67,233,123,.12)':'rgba(255,101,132,.12)'};color:${pct>=90?'#43e97b':'#ff6584'}">${pct}%</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn btn-ghost" onclick="showToast('📄 Mengunduh PDF...')">↓ Export PDF</button>
+      <button class="btn btn-ghost" onclick="showToast('📊 Mengunduh Excel...')">↓ Export Excel</button>
+      <button class="btn btn-ghost" onclick="showToast('📋 Mengunduh CSV...')">↓ Export CSV</button>
+    </div>
+  </div>`;
+}
+
+function renderIzin(){
+  const requests = [
+    {nama:'Dewi Lestari',tipe:'Cuti Tahunan',dari:'2 Jun',sampai:'4 Jun',status:'pending'},
+    {nama:'Ahmad Fauzi',tipe:'Sakit',dari:'27 Mei',sampai:'27 Mei',status:'approved'},
+    {nama:'Yusuf Hakim',tipe:'Keperluan Keluarga',dari:'28 Mei',sampai:'29 Mei',status:'pending'},
+  ];
+  return `
+  <div class="card">
+    <div class="card-title">Pengajuan Izin & Cuti</div>
+    <table>
+      <thead><tr><th>Pegawai</th><th>Tipe</th><th>Dari</th><th>Sampai</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>
+        ${requests.map(r=>`<tr>
+          <td style="font-weight:500">${r.nama}</td>
+          <td style="font-size:12px;color:var(--muted)">${r.tipe}</td>
+          <td style="font-family:var(--mono);font-size:12px">${r.dari}</td>
+          <td style="font-family:var(--mono);font-size:12px">${r.sampai}</td>
+          <td><span class="badge ${r.status==='pending'?'izin':'hadir'}">${r.status==='pending'?'Menunggu':'Disetujui'}</span></td>
+          <td>${r.status==='pending'?`<button class="btn btn-primary" style="padding:5px 10px;font-size:11px" onclick="showToast('✅ Izin disetujui!')">Setuju</button>`:'—'}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderPegawai(){
+  return `
+  <div class="card">
+    <div class="card-title">Daftar Pegawai <span onclick="showToast('➕ Form tambah pegawai')">+ Tambah Pegawai</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pegawai</th><th>Divisi</th><th>Jabatan</th><th>Shift</th><th>Status</th></tr></thead>
+        <tbody>
+          ${absenData.map((r,i)=>`<tr>
+            <td><div class="user-info">
+              <div class="u-avatar" style="background:${r.warna}22;color:${r.warna}">${r.nama.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+              <div><div class="u-name">${r.nama}</div><div class="u-role">ID-${1000+i}</div></div>
+            </div></td>
+            <td style="color:var(--muted);font-size:12px">${r.divisi}</td>
+            <td style="font-size:12px">${['Staff','Senior','Manager','Junior'][i%4]}</td>
+            <td style="font-family:var(--mono);font-size:12px">${['07:00-16:00','08:00-17:00'][i%2]}</td>
+            <td><span class="badge hadir">Aktif</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderJadwal(){
+  const shifts = ['Pagi (06:00-14:00)','Normal (08:00-17:00)','Siang (14:00-22:00)','Malam (22:00-06:00)'];
+  return `
+  <div class="card">
+    <div class="card-title">Manajemen Jadwal Shift</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      ${shifts.map((s,i)=>`
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">${s}</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">${[12,18,8,6][i]} pegawai terdaftar</div>
+        <button class="btn btn-ghost" style="font-size:11px;padding:5px 10px" onclick="showToast('✏️ Edit shift: ${s}')">Edit Shift</button>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderPengaturan(){
+  return `
+  <div class="card">
+    <div class="card-title">Pengaturan Sistem</div>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:480px">
+      ${[
+        ['Nama Perusahaan','PT. Maju Bersama'],
+        ['Jam Masuk Default','08:00'],
+        ['Toleransi Keterlambatan','15 menit'],
+        ['Radius Absen (meter)','100'],
+      ].map(([l,v])=>`
+      <div class="form-group">
+        <label class="form-label">${l.toUpperCase()}</label>
+        <input class="form-input" value="${v}">
+      </div>`).join('')}
+      <button class="btn btn-primary" style="width:fit-content;margin-top:4px" onclick="showToast('✅ Pengaturan disimpan!')">Simpan Perubahan</button>
+    </div>
+  </div>`;
+}
+
+function renderPage(page){
+  const area = document.getElementById('content-area');
+  document.getElementById('page-title').textContent = ({
+    dashboard:'Dashboard',absensi:'Absensi',pegawai:'Pegawai',
+    laporan:'Laporan',izin:'Izin & Cuti',jadwal:'Jadwal Shift',pengaturan:'Pengaturan'
+  }[page]||'Dashboard');
+  switch(page){
+    case 'dashboard': area.innerHTML = renderDashboard(); startClock(); break;
+    case 'absensi': area.innerHTML = renderDashboard(); startClock(); break;
+    case 'pegawai': area.innerHTML = renderPegawai(); break;
+    case 'laporan': area.innerHTML = renderLaporan(); break;
+    case 'izin': area.innerHTML = renderIzin(); break;
+    case 'jadwal': area.innerHTML = renderJadwal(); break;
+    case 'pengaturan': area.innerHTML = renderPengaturan(); break;
+    default: area.innerHTML = renderDashboard(); startClock();
+  }
+}
+
+let clockInterval;
+function startClock(){
+  clearInterval(clockInterval);
+  function tick(){
+    const d=new Date();
+    const el=document.getElementById('jam-live');
+    const el2=document.getElementById('tanggal-live');
+    if(el) el.textContent=d.toLocaleTimeString('id-ID');
+    if(el2) el2.textContent=`${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  tick();
+  clockInterval=setInterval(tick,1000);
+}
+
+function submitAbsen(){
+  const nama=document.getElementById('inp-nama').value.trim();
+  const tipe=document.getElementById('inp-tipe').value;
+  if(!nama){showToast('⚠️ Nama pegawai wajib diisi!');return;}
+  const jam=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  showToast(`✅ ${nama} — ${tipe} berhasil dicatat (${jam})`);
+  document.getElementById('inp-nama').value='';
+  const rl=document.getElementById('recent-list');
+  if(rl){
+    const warna=tipe==='Check In'?'#43e97b':tipe==='Check Out'?'#6c63ff':'#fbbf24';
+    rl.insertAdjacentHTML('afterbegin',`
+    <div class="recent-row">
+      <div class="r-dot" style="background:${warna}"></div>
+      <div class="r-text"><div class="r-name">${nama}</div><div class="r-action">${tipe}</div></div>
+      <div class="r-time">${jam}</div>
+    </div>`);
+  }
+}
+
+function filterTable(q){
+  const rows=document.querySelectorAll('#tbody-main tr');
+  rows.forEach(r=>{
+    r.style.display=q===''||r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';
+  });
+}
+
+function exportCSV(){
+  let csv='Nama,Divisi,Jam Masuk,Status\n';
+  absenData.forEach(r=>csv+=`${r.nama},${r.divisi},${r.jam},${r.status}\n`);
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='absensi_hari_ini.csv';
+  a.click();
+  showToast('📥 CSV berhasil diunduh!');
+}
+
+let toastTimeout;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+renderPage('dashboard');
+</script>
+</body>
+</html>
